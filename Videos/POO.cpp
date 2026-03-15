@@ -34,20 +34,21 @@ class Pokemons_Fuego: public Pokemon{
     public:
         int vida;
         char genero;
-        string ataque;
+        int ataque;
     public:
-        Pokemons_Fuego(string, float, int, char);
-        void Mostrar_Pokemon();
+        Pokemons_Fuego(string, float, int, char, int);
+        void Saludo();
 };
 
-Pokemons_Fuego::Pokemons_Fuego(string _nombre, float _peso, int _vida,  char genero, string ataque) : Pokemon(_nombre, _peso){
+Pokemons_Fuego::Pokemons_Fuego(string _nombre, float _peso, int _vida,  char _genero, int _ataque) : Pokemon(_nombre, _peso){
     vida = _vida;
     genero = _genero;
     ataque = _ataque;
 }
 
-void Pokemons_Fuego::Mostrar_Pokemon(){
-    cout<<"Hola soy el pokemon "<<nombre<<""
+void Pokemons_Fuego::Saludo(){
+    Pokemon::Saludo();
+    cout<<"Hola soy el pokemon "<<nombre<<" tengo esta cantidad de vida "<<vida<<" mi genero es "<<genero<<" y mi ataque es "<<ataque<<"\n";
 }
 
 
@@ -64,5 +65,9 @@ int main(){
 
     pokemon2.Saludo();
 
+    Pokemons_Fuego pokemon3("Charizard",10.5, 100,'M',20);
+
+    pokemon3.Saludo();
+    
     return 0;
 }
